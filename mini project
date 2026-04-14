@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glassmorphism Card */
+.container {
+    width: 340px;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    color: white;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Input */
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* Toggle */
+.toggle {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    cursor: pointer;
+}
+
+/* Strength */
+.strength {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* Checkbox */
+.remember {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #00c6ff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0072ff;
+}
+
+/* Messages */
+.error { color: #ff6b6b; font-size: 14px; }
+.success { color: #00ffae; margin-top: 10px; text-align:center; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🔐 Login</h2>
+
+    <div id="error" class="error"></div>
+
+    <form onsubmit="return validate()">
+
+        <!-- Username -->
+        <div class="input-group">
+            <input type="text" id="username" placeholder="Username" oninput="realTimeValidation()">
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+            <input type="password" id="password" placeholder="Password" oninput="checkStrength(); realTimeValidation();">
+            <span class="toggle" onclick="togglePassword()">👁️</span>
+        </div>
+
+        <!-- Strength -->
+        <div id="strength" class="strength"></div>
+
+        <!-- Remember -->
+        <div class="remember">
+            <input type="checkbox" id="remember"> Remember Me
+        </div>
+
+        <!-- Button -->
+        <button id="btn" type="submit">Login</button>
+    </form>
+
+    <div id="success" class="success"></div>
+</div>
+
+<script>
+// Toggle Password
+function togglePassword() {
+    const p = document.getElementById("password");
+    p.type = p.type === "password" ? "text" : "password";
+}
+
+// Password Strength
+function checkStrength() {
+    const pass = document.getElementById("password").value;
+    const strength = document.getElementById("strength");
+
+    if (pass.length < 5) {
+        strength.innerText = "Weak 🔴";
+    } else if (/[A-Z]/.test(pass) && /[0-9]/.test(pass)) {
+        strength.innerText = "Strong 🟢";
+    } else {
+        strength.innerText = "Medium 🟡";
+    }
+}
+
+// Real-time validation
+function realTimeValidation() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    const error = document.getElementById("error");
+
+    if (user && pass.length >= 5) {
+        error.innerText = "";
+    }
+}
+
+// Final validation
+function validate() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    const error = document.getElementById("error");
+    const success = document.getElementById("success");
+    const btn = document.getElementById("btn");
+
+    error.innerText = "";
+    success.innerText = "";
+
+    if (!user) {
+        error.innerText = "Username required!";
+        return false;
+    }
+
+    if (!pass) {
+        error.innerText = "Password required!";
+        return false;
+    }
+
+    if (pass.length < 5) {
+        error.innerText = "Password must be at least 5 characters!";
+        return false;
+    }
+
+    // Loading effect
+    btn.innerText = "Please wait...";
+    btn.disabled = true;
+
+    setTimeout(() => {
+        success.innerText = "✅ Login Successful!";
+        btn.innerText = "Login";
+        btn.disabled = false;
+    }, 1500);
+
+    return false;
+}
+</script>
+
+</body>
+</html>
